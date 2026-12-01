@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SocietyHub</h2>
+
+        <nav>
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#residents">Residents</a>
+    <a href="#maintenance">Maintenance</a>
+    <a href="#complaints">Complaints</a>
+    <a href="#notices">Notice Board</a>
+    <a href="#visitors">Visitors</a>
+</nav>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <h1>Society Management System</h1>
+            <p>Welcome to SocietyHub Admin Dashboard</p>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard" id="dashboard">
+
+            <div class="card">
+                <h3>Total Residents</h3>
+               <p id="totalResidents">250</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Flats</h3>
+                <p>120</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Complaints</h3>
+               <p id="pendingComplaints">8</p>
+            </div>
+
+            <div class="card">
+                <h3>Maintenance Due</h3>
+               <p id="maintenanceDue">15</p>
+            </div>
+
+        </section>
+
+        <!-- Residents Management -->
+        <section class="residents-section" id="residents">
+
+            <h2>Residents Management</h2>
+            <p>Manage society resident details</p>
+
+            <div class="resident-form">
+
+                <input type="text" id="residentName" placeholder="Resident Name">
+
+                <input type="text" id="flatNumber" placeholder="Flat Number">
+
+                <input type="tel" id="residentPhone" placeholder="Phone Number">
+
+                <button id="addResidentBtn">Add Resident</button>
+
+            </div>
+
+            <div class="resident-list">
+
+                <h3>Resident List</h3>
+
+                <table>
+                    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Flat Number</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                    <tbody id="residentTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+        <!-- Maintenance Management -->
+<section class="maintenance-section" id="maintenance">
+
+    <h2>Maintenance Management</h2>
+    <p>Manage monthly maintenance payments</p>
+
+    <div class="maintenance-form">
+
+        <input type="text" id="maintenanceFlat"
+            placeholder="Flat Number">
+
+        <input type="text" id="maintenanceMonth"
+            placeholder="Month (e.g. November 2026)">
+
+        <input type="number" id="maintenanceAmount"
+            placeholder="Amount (₹)" min="1">
+
+        <select id="maintenanceStatus">
+            <option value="">Select Payment Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button id="addMaintenanceBtn">Add Record</button>
+
+    </div>
+
+    <div class="maintenance-list">
+
+        <h3>Maintenance Records</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Flat Number</th>
+                    <th>Month</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="maintenanceTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Complaints Management -->
+<section class="complaints-section" id="complaints">
+
+    <h2>Complaints Management</h2>
+    <th>Action</th>
+    <p>Manage resident complaints</p>
+
+    <div class="complaint-form">
+
+        <input type="text" id="complaintName"
+            placeholder="Resident Name">
+
+        <input type="text" id="complaintFlat"
+            placeholder="Flat Number">
+
+        <input type="text" id="complaintTitle"
+            placeholder="Complaint Title">
+
+        <textarea id="complaintDescription"
+            placeholder="Describe your complaint"></textarea>
+
+        <button id="addComplaintBtn">Submit Complaint</button>
+
+    </div>
+
+    <div class="complaint-list">
+
+        <h3>Complaints List</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Resident Name</th>
+                    <th>Flat Number</th>
+                    <th>Complaint</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="complaintTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+<!-- Notice Board -->
+<section class="notice-section" id="notices">
+
+    <h2>Notice Board</h2>
+    <p>Publish important society announcements</p>
+
+    <div class="notice-form">
+
+        <input type="text" id="noticeTitle"
+            placeholder="Notice Title">
+
+        <textarea id="noticeMessage"
+            placeholder="Write your notice"></textarea>
+
+        <button id="addNoticeBtn">Publish Notice</button>
+
+    </div>
+
+    <div id="noticeList">
+        <h3>Published Notices</h3>
+    </div>
+
+</section>
+<!-- Visitor Management -->
+<section class="visitor-section" id="visitors">
+
+    <h2>Visitor Management</h2>
+    <p>Manage society visitor entries</p>
+
+    <div class="visitor-form">
+
+        <input type="text" id="visitorName"
+            placeholder="Visitor Name">
+
+        <input type="text" id="visitorFlat"
+            placeholder="Flat Number">
+
+        <input type="text" id="visitorPurpose"
+            placeholder="Purpose of Visit">
+
+        <button id="addVisitorBtn">Add Visitor</button>
+
+    </div>
+
+    <div class="visitor-list">
+
+        <h3>Visitor Records</h3>
+
+        <table>
+           <thead>
+    <tr>
+        <th>Visitor Name</th>
+        <th>Flat Number</th>
+        <th>Purpose</th>
+        <th>Action</th>
+    </tr>
+</thead>
+            <tbody id="visitorTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
