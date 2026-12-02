@@ -577,3 +577,262 @@ select:focus {
         padding: 18px;
     }
 }
+
+/* =================================
+   SECURITY CONSOLE & ADVERTISEMENT
+================================= */
+
+/* Common Section Styling */
+.security-section,
+.advertisement-section {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5eaf0;
+}
+
+.security-section h2,
+.advertisement-section h2 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.security-section p,
+.advertisement-section p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+.security-form,
+.advertisement-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.security-form input,
+.security-form select,
+.security-form textarea,
+.advertisement-form input,
+.advertisement-form select,
+.advertisement-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: #f8fafc;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+.security-form input:focus,
+.security-form select:focus,
+.security-form textarea:focus,
+.advertisement-form input:focus,
+.advertisement-form select:focus,
+.advertisement-form textarea:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+.security-form textarea,
+.advertisement-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Button Styling */
+.security-form button,
+.advertisement-form button {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.security-form button:hover,
+.advertisement-form button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* Records Heading */
+.security-list h3,
+.advertisement-list h3 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+/* Table Styling */
+.security-list table,
+.advertisement-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.security-list th,
+.advertisement-list th {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 13px;
+    text-align: left;
+}
+
+.security-list td,
+.advertisement-list td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.security-list tr:hover,
+.advertisement-list tr:hover {
+    background: #f1f5f9;
+}
+
+/* Status Dropdown */
+.security-list td select,
+.advertisement-list td select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+/* Delete Button */
+.security-list .delete-btn,
+.advertisement-list .delete-btn {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.security-list .delete-btn:hover,
+.advertisement-list .delete-btn:hover {
+    background: #991b1b;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+
+    .security-section,
+    .advertisement-section {
+        padding: 15px;
+    }
+
+    .security-section h2,
+    .advertisement-section h2 {
+        font-size: 20px;
+    }
+
+    .security-list,
+    .advertisement-list {
+        overflow-x: auto;
+    }
+
+    .security-list table,
+    .advertisement-list table {
+        min-width: 650px;
+    }
+
+    .security-form,
+    .advertisement-form {
+        max-width: 100%;
+    }
+}
+
+/* Security Console Table Header Improvement */
+
+.security-list th {
+    background: #e8f0fe;
+    color: #1e3a8a;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid #cbdaf5;
+}
+
+.security-list td {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.security-form button {
+    width: 200px;
+    align-self: flex-start;
+    padding: 11px 18px;
+}
+
+/* Reduce Security Console Table Width */
+
+.security-list table {
+    width: 85%;
+    max-width: 900px;
+    table-layout: fixed;
+}
+
+.security-list th,
+.security-list td {
+    padding: 10px;
+    font-size: 13px;
+    overflow-wrap: break-word;
+}
+
+.security-list th {
+    white-space: normal;
+}
+
+/* Advertisement Section Improvements */
+
+/* Shorter Publish Button */
+.advertisement-form button {
+    width: 200px;
+    align-self: flex-start;
+    padding: 11px 18px;
+}
+
+/* Advertisement Table Header */
+.advertisement-list th {
+    background: #e8f0fe;
+    color: #1e3a8a;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid #cbdaf5;
+}
+
+/* Compact Advertisement Table */
+.advertisement-list table {
+    width: 100%;
+    max-width: 1100px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.advertisement-list th,
+.advertisement-list td {
+    padding: 10px;
+    font-size: 13px;
+    overflow-wrap: break-word;
+}

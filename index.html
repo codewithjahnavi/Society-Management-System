@@ -9,18 +9,22 @@
 </head>
 <body>
 
-    <div class="sidebar">
-        <h2>SocietyHub</h2>
+   
+<div class="sidebar">
+    <h2>SocietyHub</h2>
 
-        <nav>
-    <a href="#dashboard" class="active">Dashboard</a>
-    <a href="#residents">Residents</a>
-    <a href="#maintenance">Maintenance</a>
-    <a href="#complaints">Complaints</a>
-    <a href="#notices">Notice Board</a>
-    <a href="#visitors">Visitors</a>
-</nav>
-    </div>
+    <nav>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#residents">Residents</a>
+        <a href="#maintenance">Maintenance</a>
+        <a href="#complaints">Complaints</a>
+        <a href="#notices">Notice Board</a>
+        <a href="#visitors">Visitors</a>
+        <a href="#security">Security Console</a>
+        <a href="#advertisements">Advertisements</a>
+    </nav>
+</div>
+
 
     <div class="main-content">
 
@@ -254,6 +258,116 @@
     </div>
 
 </section>
+
+<section class="security-section" id="security">
+
+    <h2>Security Console</h2>
+    <p>Manage and track society emergencies</p>
+
+    <div class="security-form">
+
+        <select id="emergencyType">
+            <option value="">Select Emergency Type</option>
+            <option value="Medical Emergency">Medical Emergency</option>
+            <option value="Fire Emergency">Fire Emergency</option>
+            <option value="Security Issue">Security Issue</option>
+            <option value="Lift Emergency">Lift Emergency</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="text" id="emergencyFlat"
+            placeholder="Flat Number">
+
+        <textarea id="emergencyDescription"
+            placeholder="Describe the Emergency"></textarea>
+
+        <button id="addEmergencyBtn">Report Emergency</button>
+
+    </div>
+
+    <div class="security-list">
+
+        <h3>Emergency Records</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Emergency Type</th>
+                    <th>Flat Number</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="emergencyTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+<section class="advertisement-section" id="advertisements">
+
+    <h2>Society Advertisements</h2>
+    <p>Manage available flats and society advertisements</p>
+
+    <div class="advertisement-form">
+
+        <input type="text" id="adTitle"
+            placeholder="Advertisement Title">
+
+        <select id="adType">
+            <option value="">Select Advertisement Type</option>
+            <option value="Flat for Rent">Flat for Rent</option>
+            <option value="Flat for Sale">Flat for Sale</option>
+            <option value="Parking Space">Parking Space</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="text" id="adFlat"
+            placeholder="Flat Number">
+
+        <input type="number" id="adPrice"
+            placeholder="Price (₹)">
+
+        <input type="text" id="adContact"
+            placeholder="Contact Number">
+
+        <textarea id="adDescription"
+            placeholder="Advertisement Description"></textarea>
+
+        <button id="addAdBtn">Publish Advertisement</button>
+
+    </div>
+
+    <div class="advertisement-list">
+
+        <h3>Published Advertisements</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Flat Number</th>
+                    <th>Price</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="advertisementTableBody">
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+</section>
+
 
     </div>
 

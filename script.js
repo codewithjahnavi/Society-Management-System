@@ -679,3 +679,296 @@ navLinks.forEach(function (link) {
         this.classList.add("active");
     });
 });
+
+// Security Console Management
+
+const emergencyType = document.getElementById("emergencyType");
+const emergencyFlat = document.getElementById("emergencyFlat");
+const emergencyDescription = document.getElementById("emergencyDescription");
+const addEmergencyBtn = document.getElementById("addEmergencyBtn");
+const emergencyTableBody = document.getElementById("emergencyTableBody");
+
+// Save emergency records
+function saveEmergencies() {
+    const emergencies = [];
+
+    emergencyTableBody.querySelectorAll("tr").forEach(function (row) {
+        emergencies.push({
+            type: row.cells[0].textContent,
+            flat: row.cells[1].textContent,
+            description: row.cells[2].textContent,
+            status: row.cells[3].querySelector("select").value
+        });
+    });
+
+    localStorage.setItem("emergencies", JSON.stringify(emergencies));
+}
+
+// Create emergency row
+function createEmergencyRow(emergency) {
+    const row = document.createElement("tr");
+
+    const typeCell = document.createElement("td");
+    typeCell.textContent = emergency.type;
+
+    const flatCell = document.createElement("td");
+    flatCell.textContent = emergency.flat;
+
+    const descriptionCell = document.createElement("td");
+    descriptionCell.textContent = emergency.description;
+
+    // Status dropdown
+    const statusCell = document.createElement("td");
+    const statusSelect = document.createElement("select");
+
+    ["Reported", "Responding", "Resolved"].forEach(function (status) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = emergency.status;
+
+    statusSelect.addEventListener("change", function () {
+        saveEmergencies();
+    });
+
+    statusCell.appendChild(statusSelect);
+
+    // Delete button
+    const actionCell = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
+
+    deleteBtn.addEventListener("click", function () {
+        if (confirm("Are you sure you want to delete this emergency?")) {
+            row.remove();
+            saveEmergencies();
+            alert("Emergency record deleted!");
+        }
+    });
+
+    actionCell.appendChild(deleteBtn);
+
+    row.appendChild(typeCell);
+    row.appendChild(flatCell);
+    row.appendChild(descriptionCell);
+    row.appendChild(statusCell);
+    row.appendChild(actionCell);
+
+    emergencyTableBody.appendChild(row);
+}
+
+// Load saved emergencies
+function loadEmergencies() {
+    const savedEmergencies = JSON.parse(
+        localStorage.getItem("emergencies")
+    ) || [];
+
+    emergencyTableBody.innerHTML = "";
+
+    savedEmergencies.forEach(function (emergency) {
+        createEmergencyRow(emergency);
+    });
+}
+
+// Add emergency
+addEmergencyBtn.addEventListener("click", function () {
+
+    const type = emergencyType.value;
+    const flat = emergencyFlat.value.trim();
+    const description = emergencyDescription.value.trim();
+
+    if (type === "" || flat === "" || description === "") {
+        alert("Please fill all emergency details.");
+        return;
+    }
+
+    const emergency = {
+        type: type,
+        flat: flat,
+        description: description,
+        status: "Reported"
+    };
+
+    createEmergencyRow(emergency);
+    saveEmergencies();
+
+    emergencyType.value = "";
+    emergencyFlat.value = "";
+    emergencyDescription.value = "";
+
+    alert("Emergency reported successfully!");
+});
+
+// Load saved records when page opens
+loadEmergencies();
+
+// Advertisement Management
+
+const adTitle = document.getElementById("adTitle");
+const adType = document.getElementById("adType");
+const adFlat = document.getElementById("adFlat");
+const adPrice = document.getElementById("adPrice");
+const adContact = document.getElementById("adContact");
+const adDescription = document.getElementById("adDescription");
+const addAdBtn = document.getElementById("addAdBtn");
+const advertisementTableBody = document.getElementById("advertisementTableBody");
+
+// Save advertisements
+function saveAdvertisements() {
+    const advertisements = [];
+
+    advertisementTableBody.querySelectorAll("tr").forEach(function (row) {
+        advertisements.push({
+            title: row.cells[0].textContent,
+            type: row.cells[1].textContent,
+            flat: row.cells[2].textContent,
+            price: row.cells[3].textContent,
+            contact: row.cells[4].textContent,
+            status: row.cells[5].querySelector("select").value
+        });
+    });
+
+    localStorage.setItem("advertisements", JSON.stringify(advertisements));
+}
+
+// Create advertisement row
+function createAdvertisementRow(ad) {
+    const row = document.createElement("tr");
+
+    const titleCell = document.createElement("td");
+    titleCell.textContent = ad.title;
+
+    const typeCell = document.createElement("td");
+    typeCell.textContent = ad.type;
+
+    const flatCell = document.createElement("td");
+    flatCell.textContent = ad.flat;
+
+    const priceCell = document.createElement("td");
+    priceCell.textContent = "₹" + ad.price;
+
+    const contactCell = document.createElement("td");
+    contactCell.textContent = ad.contact;
+
+    // Advertisement status
+    const statusCell = document.createElement("td");
+    const statusSelect = document.createElement("select");
+
+    ["Available", "Booked", "Closed"].forEach(function (status) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = ad.status;
+
+    statusSelect.addEventListener("change", function () {
+        saveAdvertisements();
+    });
+
+    statusCell.appendChild(statusSelect);
+
+    // Delete button
+    const actionCell = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
+
+    deleteBtn.addEventListener("click", function () {
+        if (confirm("Are you sure you want to delete this advertisement?")) {
+            row.remove();
+            saveAdvertisements();
+            alert("Advertisement deleted successfully!");
+        }
+    });
+
+    actionCell.appendChild(deleteBtn);
+
+    row.appendChild(titleCell);
+    row.appendChild(typeCell);
+    row.appendChild(flatCell);
+    row.appendChild(priceCell);
+    row.appendChild(contactCell);
+    row.appendChild(statusCell);
+    row.appendChild(actionCell);
+
+    advertisementTableBody.appendChild(row);
+}
+
+// Load advertisements
+function loadAdvertisements() {
+    const savedAds = JSON.parse(
+        localStorage.getItem("advertisements")
+    ) || [];
+
+    advertisementTableBody.innerHTML = "";
+
+    savedAds.forEach(function (ad) {
+        createAdvertisementRow(ad);
+    });
+}
+
+// Add advertisement
+addAdBtn.addEventListener("click", function () {
+
+    const title = adTitle.value.trim();
+    const type = adType.value;
+    const flat = adFlat.value.trim();
+    const price = Number(adPrice.value);
+    const contact = adContact.value.trim();
+    const description = adDescription.value.trim();
+
+    if (
+        title === "" ||
+        type === "" ||
+        flat === "" ||
+        adPrice.value === "" ||
+        contact === "" ||
+        description === ""
+    ) {
+        alert("Please fill all advertisement details.");
+        return;
+    }
+
+    if (price <= 0 || !Number.isFinite(price)) {
+        alert("Please enter a valid price.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(contact)) {
+        alert("Please enter a valid 10-digit contact number.");
+        return;
+    }
+
+    const ad = {
+        title: title,
+        type: type,
+        flat: flat,
+        price: price,
+        contact: contact,
+        description: description,
+        status: "Available"
+    };
+
+    createAdvertisementRow(ad);
+    saveAdvertisements();
+
+    adTitle.value = "";
+    adType.value = "";
+    adFlat.value = "";
+    adPrice.value = "";
+    adContact.value = "";
+    adDescription.value = "";
+
+    alert("Advertisement published successfully!");
+});
+
+// Load saved advertisements
+loadAdvertisements();
